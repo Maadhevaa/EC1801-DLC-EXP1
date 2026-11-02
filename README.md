@@ -10,8 +10,8 @@ To minimize and implement a Boolean function using logic gates and verify the fu
 •	Verilog HDL
 ## Boolean Function
 Consider the Boolean function:
-F(A,B,C,D)=Σm(0,2,5,7,8,10,13,15)
-The minimized Boolean expression is: F=B'D'+BD
+F(A,B)=Σm(0,1,3)
+The minimized Boolean expression is: F=A'+B
 The function is implemented using Verilog HDL.
 ## Files Used
 File	Description
@@ -21,11 +21,26 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
 
+module fun (
+input wire A, 
+input wire B, 
+output wire F 
+); 
+assign F = (~A) | B ;    // F = A' + B 
+endmodule
 
 
 ## TestBench Program
 
-
+module tb;
+    reg A, B;
+    wire F;
+    // Instantiate the design under test (DUT)
+    fun uut (
+        .A(A),
+        .B(B),
+        .F(F)
+    );
 
 
 
@@ -78,31 +93,20 @@ o	F
 The waveform should agree with the truth table.
  
 ### Expected Result
+<img width="758" height="484" alt="image" src="https://github.com/user-attachments/assets/4cc0560b-3f38-4404-856a-d3173b027037" />
+
 The Boolean function
-F(A,B,C,D)=Σm(0,2,5,7,8,10,13,15), which simplifies to F=B'D'+BD.
-was minimized to F=B'D'+BD.
+F(A,B)=Σm(0,1,3), which simplifies to F=A'+B.
+was minimized to F=A'+B
 and successfully implemented using Verilog HDL.
 
 ## OUTPUT
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-02 at 10 57 23" src="https://github.com/user-attachments/assets/ea4e4db4-800d-4351-a484-c5e25725b091" />
 
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
-7. Viva-Voce Questions
-1.	What is Boolean function minimization?
-2.	What is a minterm?
-3.	What is a Karnaugh map?
-4.	Why is Boolean minimization required?
-5.	What are universal gates?
-6.	What is the difference between SOP and POS?
-7.	What is the purpose of a Verilog testbench?
-8.	Why is a VCD file generated?
-9.	What is the purpose of ./simv?
-10.	What is the purpose of DVE?
-11.	What is the difference between simulation and synthesis?
-12.	Why are A and C absent from the minimized expression?
-13.	What is the purpose of $dumpfile?
-14.	What is the purpose of $dumpvars?
+
 
 Result
 Thus, the Boolean function was minimized, implemented using Verilog HDL, successfully simulated using Synopsys VCS, and verified using Synopsys DVE.
